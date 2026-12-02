@@ -1,0 +1,22 @@
+{
+  "name": "lvlup-daily-planner",
+  "version": "1.0.0",
+  "description": "LvlUP — 2 daily pages swipeable planner with calendar history.",
+  "type": "module",
+  "scripts": {
+    "build": "echo 'No build step; Capacitor syncs www/'",
+    "sync": "capacitor sync",
+    "android": "capacitor open android"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.6.0"
+  },
+  "dependencies": {
+    "@aparajita/capacitor-biometric-auth": "^10.0.0",
+    "@capacitor/android": "^8.6.0",
+    "@capacitor/core": "^8.6.0",
+    "@capacitor/filesystem": "^8.1.6",
+    "@capacitor/local-notifications": "^8.3.1",
+    "@capacitor/share": "^8.0.3"
+  }
+}

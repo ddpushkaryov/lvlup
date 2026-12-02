@@ -1,0 +1,485 @@
+:root{
+  --ink:#1a1a1a; --muted:#6b6b6b; --line:#e2e2e2; --paper:#fbfaf7;
+  --accent:#3a3a3a; --rule:rgba(0,0,0,.22); --accent2:#8a6a3a;
+  --surface:#fff; --chip:#f3f0ea; --text:#111; --text-soft:#333;
+  --body-font:'Lora',Georgia,serif;
+}
+/* Dark theme: only variables change, layout stays identical */
+html[data-theme="dark"]{
+  --ink:#eaeaea; --muted:#9a9a9a; --line:#333; --paper:#141414;
+  --accent:#e6e6e6; --rule:rgba(255,255,255,.28); --accent2:#c9a86a;
+  --surface:#1d1d1d; --chip:#262626; --text:#f0f0f0; --text-soft:#d8d8d8;
+}
+/* Font choice: sans-serif body text instead of serif */
+html[data-font="sans"]{ --body-font:'Inter',Helvetica,Arial,sans-serif; }
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:'Lora',Georgia,serif;color:var(--ink);
+  background:var(--paper);line-height:1.6;
+  -webkit-tap-highlight-color:transparent;
+}
+h1,h2,h3,h4,.sans,.slbl,.phase,.day,.pnum,.ptfrom,.ptto,.ptcolon,.ptarrow,.rlbl,.blabel,.tb-day,.tb-date,.cal-month{font-family:'Inter',Helvetica,Arial,sans-serif}
+
+/* ---------- views ---------- */
+.view{display:none;flex-direction:column;min-height:100vh;height:100vh}
+.view-active{display:flex}
+
+/* ---------- topbar ---------- */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 12px;
+  /* Push content below the system status bar / notch (safe-area) */
+  padding-top:calc(10px + env(safe-area-inset-top, 0px));
+  background:#fff;
+  /* Frame + shadow: the "shock absorber" for the status-bar overlay */
+  border-bottom:1px solid var(--line);
+  box-shadow:0 1px 6px rgba(0,0,0,.10);
+  position:sticky;top:0;z-index:5;
+}
+/* Ensure the topbar itself fills edge-to-edge so the notch area is covered */
+.topbar::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:calc(100% + env(safe-area-inset-top, 0px));
+  background:#fff;z-index:-1;
+}
+.tb-title{display:flex;flex-direction:column;align-items:center;flex:1}
+.tb-day{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#333}
+.tb-date{font-size:10px;color:var(--muted);margin-top:1px;letter-spacing:.03em}
+.tb-spacer{width:76px}
+.tb-btn{
+  font-family:'Inter';font-size:13px;font-weight:500;color:#333;
+  background:#f3f0ea;border:1px solid var(--line);border-radius:8px;
+  padding:7px 12px;cursor:pointer;
+}
+.tb-btn:active{background:#e9e5db}
+.tb-save{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tb-save:active{background:#2b2b2b}
+
+/* ---------- page nav ---------- */
+.page-nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:8px 14px 4px;font-size:11px;color:var(--muted);
+}
+.pn-indicator{font-family:'Inter';font-size:11px;font-weight:600;color:var(--accent);letter-spacing:.05em}
+
+/* ---------- swipe ---------- */
+.swipe-viewport{
+  flex:1;overflow:hidden;position:relative;
+  /* overflow:clip is not a scroll container: focusing a field off-screen
+     cannot scroll the track sideways. overflow:hidden stays as the fallback. */
+  overflow:clip;
+  -webkit-overflow-scrolling:touch;
+}
+.swipe-track{
+  display:flex;height:100%;will-change:transform;
+  transition:transform .28s ease;
+}
+.swipe-track.drag{transition:none}
+.swipe-page{
+  flex:0 0 100%;width:100%;height:100%;
+  overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.swipe-page::-webkit-scrollbar{display:none}
+.day-page{min-height:100%}
+
+.swipe-hint{
+  text-align:center;font-family:'Inter';font-size:10px;color:var(--muted);
+  padding:6px;letter-spacing:.03em;
+}
+
+/* ---------- page internals ---------- */
+.page-inner{
+  padding:calc(20px + env(safe-area-inset-top, 0px)) calc(16px + env(safe-area-inset-right, 0px)) 28px calc(16px + env(safe-area-inset-left, 0px));
+  max-width:620px;margin:0 auto;
+}
+.hdr{display:flex;justify-content:space-between;align-items:flex-start;
+  padding:14px 0 8px;margin-bottom:12px;border-bottom:.5px solid rgba(0,0,0,.4)}
+.phase{font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#333}
+.phase .sub{display:block;font-size:8px;letter-spacing:.06em;color:var(--muted);font-weight:500;margin-top:2px}
+.day{text-align:right;font-size:9px;color:#555}
+.day b{display:block;font-weight:500;color:#333}
+
+.sec{border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin-bottom:10px}
+.slbl{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#222;margin:0 0 5px}
+.sprompt{font-family:'Lora';font-size:11px;line-height:1.4;color:#111;margin-bottom:3px}
+.maxim{font-family:'Lora';font-style:italic;font-size:15px;line-height:1.35;color:#1a1a1a;margin:2px 0}
+.wdef{font-family:'Lora';font-size:11px;line-height:1.4;color:#333;margin:2px 0}
+.w-etym{font-family:'Inter';font-size:8px;color:var(--muted);letter-spacing:.03em;margin:1px 0 3px}
+.w-mean{font-family:'Lora';font-size:11px;color:#333;font-style:italic;margin:0 0 3px}
+
+/* ---------- editable fields ---------- */
+.editable{
+  width:100%;border:none;background:transparent;
+  font-family:'Lora';font-size:12px;color:#111;line-height:1.5;
+  padding:3px 0;resize:none;outline:none;
+  border-bottom:1px solid var(--rule);
+  overflow:hidden;overflow-wrap:anywhere;box-sizing:border-box;min-height:18px;
+}
+.editable:focus{background:#fffdf9}
+.editable::placeholder{color:#b8b3a8;font-style:italic}
+.editable-row{margin-bottom:2px}
+/* 3 Priorities: dashed line sits at the bottom of the square, flush against it */
+.pri{display:flex;align-items:flex-end;gap:6px;margin:0 0 7px}
+.pri-text{border-bottom:1px dashed rgba(0,0,0,.45);padding:0 0 2px;margin-left:2px}
+.pnum-in{
+  width:26px;border:none;background:transparent;text-align:center;
+  font-family:'Inter';font-size:11px;color:#111;
+  border-bottom:1px solid var(--rule);padding:2px 0;outline:none;
+}
+.pnum-in:focus{background:#fffdf9}
+
+/* ---------- checkboxes ---------- */
+.w-check{display:flex;align-items:center;gap:9px;margin:0 0 6px}
+.editable-check{display:flex;align-items:center;gap:9px;margin:0 0 6px;cursor:pointer}
+.w-check .sq,.editable-check .sq{
+  width:15px;height:15px;border:1.5px solid rgba(0,0,0,.45);border-radius:3px;flex:none;
+  display:inline-block;
+}
+.editable-check input{position:absolute;opacity:0;width:0;height:0}
+.editable-check .sq{cursor:pointer}
+.editable-check input:checked + .sq{
+  background:var(--accent);border-color:var(--accent);
+}
+.editable-check .ct{font-family:'Lora';font-size:12px;color:#111}
+/* Custom ritual items: dashed line at the bottom of the square, close to it */
+.editable-check.has-dashed{align-items:flex-end;gap:6px}
+.editable-dashed{border-bottom:1px dashed rgba(0,0,0,.45);margin-left:2px;line-height:15px;padding:0;min-height:15px;box-sizing:border-box;flex:1 1 0;min-width:0;width:auto;overflow-wrap:anywhere;white-space:pre-wrap}
+
+/* ---------- quick note mode ---------- */
+.quick-note{flex:1;overflow-y:auto;padding:14px 14px 26px;max-width:620px;width:100%;margin:0 auto}
+.quick-note[hidden]{display:none}
+.quick-field{min-height:0;font-size:14px;line-height:1.6;border:1px solid var(--line);
+  border-radius:6px;padding:10px 12px;background:var(--surface)}
+.quick-hint{font-family:'Inter';font-size:10px;color:var(--muted);margin-top:6px}
+.tb-btn.tb-active{background:var(--chip);border-color:var(--rule)}
+
+/* ---------- app lock ---------- */
+.lock-screen{position:fixed;inset:0;z-index:50;background:var(--paper);
+  display:flex;align-items:center;justify-content:center;padding:20px}
+.lock-screen[hidden]{display:none}
+.lock-box{width:100%;max-width:300px;display:flex;flex-direction:column;gap:10px}
+.lock-title{font-family:'Inter';font-size:13px;font-weight:600;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--text-soft);text-align:center;margin-bottom:6px}
+.lock-input{font-family:'Inter';font-size:20px;letter-spacing:.3em;text-align:center;
+  border:1px solid var(--rule);border-radius:6px;padding:10px;background:var(--surface);color:var(--text);outline:none}
+.lock-error{font-family:'Inter';font-size:11px;color:#b00020;text-align:center;min-height:14px}
+.lock-btn{width:100%;padding:10px;font-size:14px}
+
+/* ---------- search (history) ---------- */
+.search-row{padding:0 0 8px}
+.search-input{width:100%;border:1px solid var(--rule);border-radius:3px;background:#fff;
+  font-family:'Lora';font-size:13px;color:#111;padding:6px 8px;outline:none}
+.search-results{padding:0 14px 10px;max-height:40vh;overflow-y:auto}
+.search-results[hidden]{display:none}
+.search-hit{padding:6px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.search-date{font-family:'Inter';font-size:10px;font-weight:600;color:var(--muted);letter-spacing:.04em}
+.search-snip{font-family:'Lora';font-size:12px;color:#111;margin-top:2px}
+.search-none{font-family:'Inter';font-size:12px;color:var(--muted);padding:6px 0}
+
+/* ---------- circles / ratings ---------- */
+.w-circles,.rdots{display:flex;align-items:center;gap:7px}
+.dot,.rdot{width:14px;height:14px;border:1.5px solid rgba(0,0,0,.45);border-radius:50%;flex:none}
+.rating{cursor:pointer}
+.rating .dot.filled,.rating .rdot.filled{background:var(--accent);border-color:var(--accent)}
+
+/* ---------- breath (static reference) ---------- */
+.breath{display:flex;gap:6px;margin:8px 0}
+.breath .bstep{flex:1;display:flex;flex-direction:column;align-items:center;
+  border:1px solid var(--rule);border-radius:3px;padding:6px 2px;background:#fff}
+.breath .bnum{font-family:'Inter';font-size:18px;font-weight:500;color:var(--accent);line-height:1}
+.breath .blabel{font-family:'Inter';font-size:7px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+
+/* ---------- breathing practice (animated circle + sound) ---------- */
+.breath-practice{display:flex;flex-direction:column;align-items:center;gap:14px;margin:10px 0}
+.breath-visual{width:100%;height:200px;display:flex;justify-content:center;align-items:center;overflow:hidden}
+.breath-circle{
+  position:relative;width:120px;height:120px;border-radius:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border:2px solid var(--rule);background:var(--chip);
+  transition:box-shadow .8s ease-in-out;
+}
+.breath-circle.in{box-shadow:0 0 26px rgba(138,106,58,.35)}
+.breath-circle.hold{box-shadow:0 0 18px rgba(138,106,58,.18)}
+.breath-circle.out{box-shadow:none}
+.breath-circle.paused{animation-play-state:paused}
+.breath-circle.grow{animation:breathGrow var(--breath-dur, 4s) linear forwards}
+.breath-circle.shrink{animation:breathShrink var(--breath-dur, 8s) linear forwards}
+.breath-circle.hold{transform:scale(1.28)}
+.breath-circle.out{transform:scale(1)}
+@keyframes breathGrow{from{transform:scale(1)}to{transform:scale(1.28)}}
+@keyframes breathShrink{from{transform:scale(1.28)}to{transform:scale(1)}}
+.breath-phase{font-family:'Inter';font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);line-height:1.2}
+.breath-count{font-family:'Lora';font-size:34px;font-weight:600;color:var(--accent2);line-height:1.1;margin-top:4px}
+.breath-cycle{font-family:'Inter';font-size:10px;color:var(--muted);margin-top:6px;letter-spacing:.03em}
+.breath-visual .breath-circle{cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.breath-incircle{position:absolute;bottom:8px;left:0;right:0;display:flex;gap:10px;justify-content:center;opacity:0;transition:opacity .25s ease}
+.breath-visual .breath-circle.running .breath-incircle{opacity:1}
+.breath-ctrl{width:30px;height:30px;border-radius:50%;border:1px solid var(--rule);background:var(--chip);color:var(--accent);font-size:12px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.breath-ctrl:active{background:var(--accent);color:var(--chip)}
+.breath-meta{display:flex;flex-direction:column;align-items:center;gap:6px}
+.breath-cycles{display:flex;gap:6px;justify-content:center}
+.breath-cycles .bdot{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.breath-cycles .bdot.done{background:var(--accent2)}
+.breath-cycles .bdot.now{background:var(--accent);box-shadow:0 0 0 2px var(--chip) inset}
+/* Dark theme */
+html[data-theme="dark"] .breath-circle{background:#262626;border-color:rgba(255,255,255,.25)}
+html[data-theme="dark"] .breath-circle.in{box-shadow:0 0 26px rgba(201,168,106,.3)}
+html[data-theme="dark"] .breath-phase{color:#e6e6e6}
+html[data-theme="dark"] .breath-count{color:#c9a86a}
+html[data-theme="dark"] .breath-cycle{color:#9a9a9a}
+html[data-theme="dark"] .breath-cycles .bdot{background:#333}
+html[data-theme="dark"] .breath-cycles .bdot.done{background:#c9a86a}
+html[data-theme="dark"] .breath-cycles .bdot.now{background:#e6e6e6}
+
+/* ---------- priorities / plans ---------- */
+.pri{display:flex;align-items:flex-end;gap:6px;margin:0 0 7px}
+.pri .pnum{font-family:'Inter';font-size:13px;font-weight:500;color:var(--muted);width:16px;flex:none;text-align:right}
+.pri .sq{width:14px;height:14px;border:1.5px solid rgba(0,0,0,.45);border-radius:3px;flex:none;display:inline-block;line-height:0}
+.pri-check input{position:absolute;opacity:0;width:0;height:0}
+.pri-check input:checked + .sq{background:var(--accent);border-color:var(--accent)}
+.planrow{display:flex;align-items:center;gap:6px;margin:0 0 6px}
+.planrow .ptfrom,.planrow .ptto{font-family:'Inter';font-size:8px;font-weight:600;color:var(--muted);flex:none;white-space:nowrap}
+.planrow .ptcolon{font-family:'Inter';font-size:10px;font-weight:600;color:var(--muted);padding:0 2px}
+.planrow .ptarrow{font-family:'Inter';font-size:9px;color:var(--muted);flex:none}
+.planrow .ppl{flex:1}
+.rrow{display:flex;align-items:center;gap:12px;margin:0 0 7px}
+
+/* ---------- MAP zone + Affirmation zone (v3 daily pages) ---------- */
+.sprompt + .w-check{margin-top:2px}
+.w-check .editable{border-bottom:1px solid var(--rule);border-top:none;border-left:none;border-right:none;border-radius:0}
+.aff-line{
+  font-family:'Lora';font-style:italic;font-size:15px;line-height:1.4;color:var(--accent2);
+  margin:2px 0 6px;min-height:1.4em;
+}
+
+/* ---------- history bottom actions ---------- */
+.rrow .rlbl{font-family:'Inter';font-size:10px;color:#333;width:96px;flex:none}
+
+/* ---------- history / calendar ---------- */
+.cal-nav{display:flex;align-items:center;justify-content:center;gap:20px;padding:12px}
+.cal-month{font-size:15px;font-weight:600;letter-spacing:.04em;color:#333;text-transform:capitalize}
+
+/* ---------- history body (curved-screen padding) ----------
+   Wraps the whole history page so content stays off the screen edges
+   on curved displays (edge-to-edge panels, safe-area). */
+.hist-body{
+  padding:calc(14px + env(safe-area-inset-top, 0px)) 14px 14px;
+  max-width:620px;margin:0 auto;
+}
+
+/* ---------- stats (History) ----------
+   2x2 grid: value on top, label below (was an unstyled vertical stack). */
+.cal-stats{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin:0 0 12px;
+}
+.stat{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  background:var(--chip);
+  border-radius:8px;
+  padding:10px 6px;
+  text-align:center;
+}
+.stat-val{
+  font-family:'Inter';
+  font-size:20px;
+  font-weight:600;
+  color:var(--accent);
+  line-height:1.1;
+}
+.stat-lbl{
+  font-family:'Inter';
+  font-size:9px;
+  font-weight:500;
+  color:var(--muted);
+  letter-spacing:.02em;
+  margin-top:3px;
+  line-height:1.2;
+}
+.cal-btn{
+  font-family:'Inter';font-size:22px;font-weight:500;color:var(--accent);
+  background:none;border:1px solid var(--line);border-radius:8px;
+  width:40px;height:36px;cursor:pointer;
+}
+.cal-btn:active{background:#e9e5db}
+.cal-grid-head,.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.cal-grid-head span{font-family:'Inter';font-size:10px;color:var(--muted);text-align:center;padding:4px 0}
+.cal-cell{
+  aspect-ratio:1;border-radius:6px;display:flex;flex-direction:column;
+  align-items:center;justify-content:flex-start;padding:3px 2px;
+  font-family:'Inter';background:#fff;border:1px solid var(--line);cursor:pointer;
+  position:relative;overflow:hidden;
+}
+.cal-cell.empty{background:transparent;border:none;cursor:default}
+.cal-cell .num{font-size:11px;font-weight:500;color:#555}
+.cal-cell .dot{width:6px;height:6px;border-radius:50%;background:var(--accent2);margin-top:2px}
+.cal-cell .cal-summary{
+  font-family:'Inter';font-size:6px;line-height:1.15;color:var(--accent2);
+  text-align:center;margin-top:1px;letter-spacing:.02em;
+}
+.cal-cell.has{background:#f3f0ea;border-color:var(--accent2)}
+.cal-cell.today{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.cal-cell:active{background:#e9e5db}
+.cal-empty{padding:40px;text-align:center;color:var(--muted);font-size:13px}
+/* Future day: small clock badge over the day number ("plan ahead") */
+.cal-cell .cal-future{
+  position:absolute;right:2px;bottom:2px;font-size:9px;line-height:1;
+  filter:drop-shadow(0 0 1px rgba(0,0,0,.25));
+}
+
+/* ---------- history bottom actions (Export / Import / Reminders) ---------- */
+
+/* ---------- history bottom actions (Export / Import / Reminders) ---------- */
+.backup-row{
+  display:flex;gap:10px;justify-content:center;
+  padding:14px 14px 22px;
+}
+.backup-btn{
+  flex:1 1 0;min-width:0;
+  font-family:'Inter';font-size:12px;font-weight:500;color:var(--accent);
+  background:var(--surface);border:1px solid var(--line);border-radius:10px;
+  padding:10px 8px;cursor:pointer;text-align:center;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.backup-btn:active{background:var(--chip)}
+.backup-btn .btn-emoji{display:block;font-size:16px;line-height:1.1}
+.backup-btn .btn-label{display:block;font-size:10px;margin-top:1px}
+/* Bell badge: count of upcoming reminders, sits on the reminders button */
+.bell-badge{
+  position:absolute;top:-4px;right:-4px;min-width:16px;height:16px;padding:0 4px;
+  display:flex;align-items:center;justify-content:center;
+  background:#b00020;color:#fff;font-family:'Inter';font-size:10px;font-weight:600;
+  border-radius:8px;line-height:1;
+}
+
+/* ---------- day reader ---------- */
+.day-reader-sub{
+  text-align:center;font-family:'Inter';font-size:11px;color:var(--muted);
+  padding:6px;letter-spacing:.03em;border-bottom:1px solid var(--line);
+}
+.day-page .page-inner{padding-top:8px}
+
+/* ---------- DARK THEME OVERRIDES ----------
+   The base rules above hardcode dark text/border colors that are invisible on
+   the dark background. This block retints every one of them so all details are
+   readable. Same specificity as the base rules, placed last so it wins. */
+html[data-theme="dark"] body{color:#e8e8e8}
+
+/* Topbar: match the dark body instead of a bright cream bar */
+html[data-theme="dark"] .topbar{background:#141414}
+html[data-theme="dark"] .topbar::before{background:#141414}
+html[data-theme="dark"] .tb-day{color:#e6e6e6}
+html[data-theme="dark"] .tb-btn{background:#262626;color:#e6e6e6;border-color:#333}
+html[data-theme="dark"] .tb-btn:active{background:#333}
+html[data-theme="dark"] .tb-save{background:#e6e6e6;color:#141414;border-color:#e6e6e6}
+html[data-theme="dark"] .tb-save:active{background:#c9c9c9}
+
+/* Section labels, prompts, maxim, word def, row labels */
+html[data-theme="dark"] .phase{color:#cfcfcf}
+html[data-theme="dark"] .slbl{color:#d6d6d6}
+html[data-theme="dark"] .sprompt{color:#c4c4c4}
+html[data-theme="dark"] .maxim{color:#eaeaea}
+html[data-theme="dark"] .wdef{color:#dcdcdc}
+html[data-theme="dark"] .rlbl{color:#d0d0d0}
+html[data-theme="dark"] .cal-month{color:#e0e0e0}
+
+/* Editable text inputs */
+html[data-theme="dark"] .editable{color:#eaeaea}
+html[data-theme="dark"] .editable:focus{background:#1c1c1c}
+html[data-theme="dark"] .editable::placeholder{color:#8a8a8a}
+html[data-theme="dark"] .pnum-in{color:#eaeaea}
+html[data-theme="dark"] .pnum-in:focus{background:#1c1c1c}
+html[data-theme="dark"] .pri-text{border-bottom:1px dashed rgba(255,255,255,.35)}
+html[data-theme="dark"] .editable-dashed{border-bottom:1px dashed rgba(255,255,255,.35)}
+
+/* MAP zone + Affirmation zone */
+html[data-theme="dark"] .aff-line{color:#c9a86a}
+
+/* Checkboxes / checklist items */
+html[data-theme="dark"] .w-check .sq,
+html[data-theme="dark"] .editable-check .sq{border-color:rgba(255,255,255,.5)}
+html[data-theme="dark"] .editable-check .ct{color:#e0e0e0}
+html[data-theme="dark"] .pri .sq{border-color:rgba(255,255,255,.5)}
+
+/* Circles / ratings */
+html[data-theme="dark"] .dot,
+html[data-theme="dark"] .rdot{border-color:rgba(255,255,255,.5)}
+
+/* Breath boxes */
+html[data-theme="dark"] .breath .bstep{background:#262626;border-color:rgba(255,255,255,.25)}
+
+/* History / calendar */
+html[data-theme="dark"] .cal-cell{background:#1d1d1d;border-color:#333}
+html[data-theme="dark"] .cal-cell .num{color:#cfcfcf}
+html[data-theme="dark"] .cal-cell.has{background:#262626}
+html[data-theme="dark"] .cal-cell:active{background:#333}
+html[data-theme="dark"] .cal-empty{color:#9a9a9a}
+
+/* Search */
+html[data-theme="dark"] .search-input{background:#262626;color:#eaeaea;border-color:#333}
+html[data-theme="dark"] .search-snip{color:#eaeaea}
+
+/* ---------- Reminders page ---------- */
+/* Full-page padding so content sits off the edges on curved screens. */
+.rem-wrap{
+  padding:calc(14px + env(safe-area-inset-top, 0px)) 14px 24px;max-width:620px;margin:0 auto;
+  display:flex;flex-direction:column;gap:18px;
+}
+.rem-form{display:flex;flex-direction:column;gap:12px}
+.rem-lbl{
+  display:flex;flex-direction:column;gap:5px;font-family:'Inter';font-size:11px;
+  font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:#555;
+}
+.rem-input{
+  width:100%;font-family:'Lora';font-size:14px;color:#111;
+  background:#fff;border:1px solid var(--line);border-radius:8px;
+  padding:9px 11px;outline:none;box-sizing:border-box;
+}
+.rem-input:focus{border-color:var(--accent2);box-shadow:0 0 0 2px rgba(138,106,58,.18)}
+.rem-input::placeholder{color:#b8b3a8;font-style:italic}
+.rem-notes{resize:none;min-height:0;line-height:1.5;overflow:hidden;overflow-wrap:anywhere}
+/* Date + time pair side by side */
+.rem-row{display:flex;gap:12px}
+.rem-row .rem-lbl{flex:1}
+.rem-submit{
+  margin-top:2px;width:100%;font-family:'Inter';font-size:14px;font-weight:600;
+  color:#fff;background:var(--accent);border:none;border-radius:10px;
+  padding:12px;cursor:pointer;
+}
+.rem-submit:active{background:#2b2b2b}
+.rem-error{
+  font-family:'Inter';font-size:12px;color:#b00020;min-height:16px;
+  padding:0 2px;
+}
+/* Reminder list */
+.rem-list-title{font-family:'Inter';font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#222;margin-bottom:6px}
+.rem-list{display:flex;flex-direction:column;gap:10px}
+.rem-item{
+  display:flex;align-items:center;gap:10px;
+  background:var(--chip);border:1px solid var(--line);border-radius:10px;padding:10px 12px;
+}
+.rem-item-body{flex:1;min-width:0}
+.rem-item-head{font-family:'Inter';font-size:13px;font-weight:600;color:#222;line-height:1.3}
+.rem-item-meta{font-family:'Lora';font-size:12px;color:#666;margin-top:2px}
+.rem-del{
+  flex:none;font-family:'Inter';font-size:12px;font-weight:500;color:#b00020;
+  background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer;
+}
+.rem-del:active{background:#f3f0ea}
+.rem-none{font-family:'Inter';font-size:13px;color:#9a9a9a;padding:14px 2px;text-align:center}
+
+/* Reminders page (was unstyled) */
+html[data-theme="dark"] .rem-lbl{color:#d6d6d6}
+html[data-theme="dark"] .rem-input{background:#262626;color:#eaeaea;border-color:#333}
+html[data-theme="dark"] .rem-list-title{color:#d6d6d6}
+html[data-theme="dark"] .rem-item{background:#1d1d1d;border:1px solid #333}
+html[data-theme="dark"] .rem-item-head{color:#eaeaea}
+html[data-theme="dark"] .rem-item-meta{color:#a0a0a0}
+html[data-theme="dark"] .rem-del{background:#262626;color:#e6e6e6;border-color:#333}
+html[data-theme="dark"] .rem-none{color:#9a9a9a}
+html[data-theme="dark"] .rem-error{color:#ff7b7b}

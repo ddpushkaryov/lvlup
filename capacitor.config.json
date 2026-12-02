@@ -1,0 +1,16 @@
+{
+  "appId": "com.lvlup.selfgrowthplanner",
+  "appName": "LvlUP Daily Planner",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 0
+    }
+  },
+  "android": {
+    "buildOptions": {
+      "debugKeystorePath": ""
+    }
+  }
+}

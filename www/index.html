@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#fbfaf7">
+<title>LEVEL UP — daily planner</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- ===================== TODAY VIEW ===================== -->
+<div id="view-today" class="view view-active">
+  <header class="topbar">
+    <button class="tb-btn" id="btn-history">📅 History</button>
+    <button class="tb-btn" id="btn-theme" title="Тема">🌓</button>
+    <div class="tb-title">
+      <div class="tb-day" id="today-day">—</div>
+      <div class="tb-date" id="today-date">—</div>
+    </div>
+    <button class="tb-btn" id="btn-quick" title="Швидкий запис">✎</button>
+    <button class="tb-btn tb-save" id="btn-save">Save</button>
+  </header>
+
+  <div class="quick-note" id="quick-note" hidden>
+    <div class="sprompt">Швидкий запис — одна думка на сьогодні:</div>
+    <textarea class="editable quick-field" id="quick-field" rows="1" placeholder="Напиши що завгодно…"></textarea>
+    <div class="quick-hint">Натисни Save, щоб зберегти. Повний запис — кнопкою ✎ ще раз.</div>
+  </div>
+
+  <div class="page-nav">
+    <span class="pn-lbl" id="pn-lbl-1">Page 1 · morning</span>
+    <span class="pn-indicator" id="pn-indicator">1 / 2</span>
+    <span class="pn-lbl pn-lbl-r" id="pn-lbl-2">Page 2 · evening</span>
+  </div>
+
+  <div class="swipe-viewport" id="swipe-viewport">
+    <div class="swipe-track" id="swipe-track">
+      <!-- PAGE 1 -->
+      <section class="swipe-page" id="page1" data-page="1">
+        <div class="page-inner">
+          <div class="hdr">
+            <div class="phase">ORGANIZE<span class="sub">Morning · planning</span></div>
+            <div class="day"><b id="p1-dayname">Tuesday</b>Day <span id="p1-daynum">14</span></div>
+          </div>
+
+          <div class="sec">
+            <div class="slbl">Morning Ritual</div>
+            <label class="w-check editable-check"><input type="checkbox" data-field="mr-water"><span class="sq"></span><span class="ct">A glass of water after waking</span></label>
+            <label class="w-check editable-check"><input type="checkbox" data-field="mr-movement"><span class="sq"></span><span class="ct">Movement</span></label>
+            <label class="w-check editable-check"><input type="checkbox" data-field="mr-meditation"><span class="sq"></span><span class="ct">Meditation</span></label>
+            <label class="w-check editable-check"><input type="checkbox" data-field="mr-planday"><span class="sq"></span><span class="ct">Plan my day</span></label>
+            <label class="w-check editable-check has-dashed"><input type="checkbox" data-field="mr-extra1"><span class="sq"></span><textarea class="editable editable-dashed" data-field="mr-extra1-text" rows="1"></textarea></label>
+            <label class="w-check editable-check has-dashed"><input type="checkbox" data-field="mr-extra2"><span class="sq"></span><textarea class="editable editable-dashed" data-field="mr-extra2-text" rows="1"></textarea></label>
+            <label class="w-check editable-check has-dashed"><input type="checkbox" data-field="mr-extra3"><span class="sq"></span><textarea class="editable editable-dashed" data-field="mr-extra3-text" rows="1"></textarea></label>
+          </div>
+
+          <div class="sec">
+            <div class="slbl">Morning Reflection</div>
+            <div class="sprompt">One thing I carry into this day:</div>
+            <textarea class="editable" data-field="mr-carry" rows="1"></textarea>
+            <textarea class="editable" data-field="mr-carry2" rows="1"></textarea>
+          </div>
+
+          <div class="sec">
+            <div class="slbl">Today's Maxim</div>
+            <div class="maxim" id="dyn-maxim">…</div>
+          </div>
+
+          <div class="sec">
+            <div class="slbl">Live It</div>
+            <div class="sprompt">Where will I use this maxim today?</div>
+            <textarea class="editable" data-field="live-it" rows="1"></textarea>
+            <textarea class="editable" data-field="live-it2" rows="1"></textarea>
+            <textarea class="editable" data-field="live-it3" rows="1"></textarea>
+          </div>
+
+          <div class="sec">
+            <div class="slbl">The Signal</div>
+            <div class="sprompt">Today I want to pay attention to…</div>
+            <textarea class="editable" data-field="signal-atten" rows="1"></textarea>
+            <textarea class="editable" data-field="signal-atten2" rows="1"></textarea>
+            <div class="sprompt">…and work on…</div>
+            <textarea class="editable" data-field="signal-work" rows="1"></textarea>
+            <textarea class="editable" data-field="signal-work2" rows="1"></textarea>
+          </div>
+
+          <div class="sec">
+            <div class="slbl">Today's Word</div>
+            <div class="wdef" id="dyn-word">…</div>
+            <div class="sprompt">Use this word in a sentence about you today:</div>
+            <textarea class="editable" data-field="word-sentence" rows="1"></textarea>
+          </div>
+
+          <div class="sec">
+            <div class="slbl">The Matrix</div>
+            <div class="sprompt">What I don't agree with in myself, and want to replace:</div>
+            <textarea class="editable" data-field="matrix-replace" rows="1"></textarea>
+            <div class="sprompt">What I'll replace it with:</div>
+            <textarea class="editable" data-field="matrix-replacewith" rows="1"></textarea>
+            <div class="sprompt">Evidence I already have:</div>
+            <textarea class="editable" data-field="matrix-evidence" rows="1"></textarea>
+          </div>
+
+          <div class="sec">
+            <div class="slbl">3 Priorities</div>
+            <div class="pri"><span class="pnum">1</span><label class="pri-check"><input type="checkbox" data-field="pri-1"><span class="sq"></span></label><textarea class="editable pri-text" data-field="pri-1-text" rows="1"></textarea></div>
+            <div class="pri"><span class="pnum">2</span><label class="pri-check"><input type="checkbox" data-field="pri-2"><span class="sq"></span></label><textarea class="editable pri-text" data-field="pri-2-text" rows="1"></textarea></div>
+            <div class="pri"><span class="pnum">3</span><label class="pri-check"><input type="checkbox" data-field="pri-3"><span class="sq"></span></label><textarea class="editable pri-text" data-field="pri-3-text" rows="1"></textarea></div>
+          </div>
+
+          <div class="sec">
+            <div class="slbl">Daily plans</div>
+            <div class="planrow"><label class="editable-check plan-check"><input type="checkbox" data-field="plan1done"><span class="sq"></span></label><span class="ptfrom">from</span><input class="editable pnum-in" data-field="plan1from" inputmode="numeric" maxlength="2" autocomplete="off"><span class="ptcolon">:</span><input class="editable pnum-in" data-field="plan1to" inputmode="numeric" maxlength="2" autocomplete="off"><span class="ptarrow">→</span><textarea class="editable ppl" data-field="plan1task" rows="1"></textarea></div>
+            <div class="planrow"><label class="editable-check plan-check"><input type="checkbox" data-field="plan2done"><span class="sq"></span></label><span class="ptfrom">from</span><input class="editable pnum-in" data-field="plan2from" inputmode="numeric" maxlength="2" autocomplete="off"><span class="ptcolon">:</span><input class="editable pnum-in" data-field="plan2to" inputmode="numeric" maxlength="2" autocomplete="off"><span class="ptarrow">→</span><textarea class="editable ppl" data-field="plan2task" rows="1"></textarea></div>
+            <div class="planrow"><label class="editable-check plan-check"><input type="checkbox" data-field="plan3done"><span class="sq"></span></label><span class="ptfrom">from</span><input class="editable pnum-in" data-field="plan3from" inputmode="numeric" maxlength="2" autocomplete="off"><span class="ptcolon">:</span><input class="editable pnum-in" data-field="plan3to" inputmode="numeric" maxlength="2" autocomplete="off"><span class="ptarrow">→</span><textarea class="editable ppl" data-field="plan3task" rows="1"></textarea></div>
+            <div class="planrow"><label class="editable-check plan-check"><input type="checkbox" data-field="plan4done"><span class="sq"></span></label><span class="ptfrom">from</span><input class="editable pnum-in" data-field="plan4from" inputmode="numeric" maxlength="2" autocomplete="off"><span class="ptcolon">:</span><input class="editable pnum-in" data-field="plan4to" inputmode="numeric" maxlength="2" autocomplete="off"><span class="ptarrow">→</span><textarea class="editable ppl" data-field="plan4task" rows="1"></textarea></div>
+            <div class="planrow"><label class="editable-check plan-check"><input type="checkbox" data-field="plan5done"><span class="sq"></span></label><span class="ptfrom">from</span><input class="editable pnum-in" data-field="plan5from" inputmode="numeric" maxlength="2" autocomplete="off"><span class="ptcolon">:</span><input class="editable pnum-in" data-field="plan5to" inputmode="numeric" maxlength="2" autocomplete="off"><span class="ptarrow">→</span><textarea class="editable ppl" data-field="plan5task" rows="1"></textarea></div>
+            <div class="planrow"><label class="editable-check plan-check"><input type="checkbox" data-field="plan6done"><span class="sq"></span></label><span class="ptfrom">from</span><input class="editable pnum-in" data-field="plan6from" inputmode="numeric" maxlength="2" autocomplete="off"><span class="ptcolon">:</span><input class="editable pnum-in" data-field="plan6to" inputmode="numeric" maxlength="2" autocomplete="off"><span class="ptarrow">→</span><textarea class="editable ppl" data-field="plan6task" rows="1"></textarea></div>
+            <div class="planrow"><label class="editable-check plan-check"><input type="checkbox" data-field="plan7done"><span class="sq"></span></label><span class="ptfrom">from</span><input class="editable pnum-in" data-field="plan7from" inputmode="numeric" maxlength="2" autocomplete="off"><span class="ptcolon">:</span><input class="editable pnum-in" data-field="plan7to" inputmode="numeric" maxlength="2" autocomplete="off"><span class="ptarrow">→</span><textarea class="editable ppl" data-field="plan7task" rows="1"></textarea></div>
+            <div class="planrow"><label class="editable-check plan-check"><input type="checkbox" data-field="plan8done"><span class="sq"></span></label><span class="ptfrom">from</span><input class="editable pnum-in" data-field="plan8from" inputmode="numeric" maxlength="2" autocomplete="off"><span class="ptcolon">:</span><input class="editable pnum-in" data-field="plan8to" inputmode="numeric" maxlength="2" autocomplete="off"><span class="ptarrow">→</span><textarea class="editable ppl" data-field="plan8task" rows="1"></textarea></div>
+          </div>
+
+          <div class="sec">
+            <div class="slbl">The Next Move</div>
+            <div class="sprompt">The smallest move today that advances my quest:</div>
+            <label class="w-check editable-check"><input type="checkbox" data-field="map-done"><span class="sq"></span><textarea class="editable" data-field="map-action" rows="1" placeholder="…"></textarea></label>
+          </div>
+
+          <div class="sec">
+            <div class="slbl">Affirmation</div>
+            <div class="sprompt">I am the kind of person who …</div>
+            <div class="aff-line" id="aff-line">I am the kind of person who …</div>
+            <textarea class="editable" data-field="affirmation" rows="1" placeholder="Finish it in your own words …"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 2 -->
+      <section class="swipe-page" id="page2" data-page="2">
+        <div class="page-inner">
+          <div class="hdr">
+            <div class="phase">REFLECT<span class="sub">Evening · growth</span></div>
+            <div class="day"><b id="p2-dayname">Tuesday</b>Day <span id="p2-daynum">14</span></div>
+          </div>
+
+          <div class="sec">
+            <div class="slbl">Gratitude</div>
+            <div class="sprompt">Three things I am grateful for today:</div>
+            <textarea class="editable" data-field="grat-1" rows="1"></textarea>
+            <textarea class="editable" data-field="grat-2" rows="1"></textarea>
+            <textarea class="editable" data-field="grat-3" rows="1"></textarea>
+          </div>
+
+          <div class="sec">
+            <div class="slbl">What I Did</div>
+            <div class="sprompt">What I accomplished today - no matter how small:</div>
+            <textarea class="editable" data-field="did-1" rows="1"></textarea>
+            <textarea class="editable" data-field="did-2" rows="1"></textarea>
+          </div>
+
+          <div class="sec">
+            <div class="slbl">Needs Attention</div>
+            <div class="sprompt">What needs more attention tomorrow:</div>
+            <textarea class="editable" data-field="needs-1" rows="1"></textarea>
+            <textarea class="editable" data-field="needs-2" rows="1"></textarea>
+          </div>
+
+          <div class="sec">
+            <div class="slbl">Energy &amp; Mood</div>
+            <div class="sprompt">How was my energy today?</div>
+            <div class="w-circles rating" data-group="energy">
+              <span class="dot" data-val="1"></span><span class="dot" data-val="2"></span><span class="dot" data-val="3"></span><span class="dot" data-val="4"></span><span class="dot" data-val="5"></span>
+            </div>
+            <div class="sprompt">What drained me most:</div>
+            <textarea class="editable" data-field="drained-1" rows="1"></textarea>
+            <textarea class="editable" data-field="drained-2" rows="1"></textarea>
+            <div class="sprompt">What charged me most:</div>
+            <textarea class="editable" data-field="charged-1" rows="1"></textarea>
+            <textarea class="editable" data-field="charged-2" rows="1"></textarea>
+          </div>
+
+          <div class="sec">
+            <div class="slbl">Moment of Pride</div>
+            <div class="sprompt">A moment I am proud of today:</div>
+            <textarea class="editable" data-field="pride-1" rows="1"></textarea>
+            <textarea class="editable" data-field="pride-2" rows="1"></textarea>
+          </div>
+
+          <div class="sec">
+            <div class="slbl">Evening Ritual</div>
+            <label class="w-check editable-check"><input type="checkbox" data-field="er-screens"><span class="sq"></span><span class="ct">Turn off screens 1h before bed</span></label>
+            <label class="w-check editable-check"><input type="checkbox" data-field="er-tidy"><span class="sq"></span><span class="ct">Tidy one space in the home</span></label>
+            <label class="w-check editable-check"><input type="checkbox" data-field="er-drink"><span class="sq"></span><span class="ct">A warm drink, slowly</span></label>
+            <label class="w-check editable-check"><input type="checkbox" data-field="er-read"><span class="sq"></span><span class="ct">Read a few pages</span></label>
+            <label class="w-check editable-check has-dashed"><input type="checkbox" data-field="er-extra1"><span class="sq"></span><textarea class="editable editable-dashed" data-field="er-extra1-text" rows="1"></textarea></label>
+            <label class="w-check editable-check has-dashed"><input type="checkbox" data-field="er-extra2"><span class="sq"></span><textarea class="editable editable-dashed" data-field="er-extra2-text" rows="1"></textarea></label>
+            <label class="w-check editable-check has-dashed"><input type="checkbox" data-field="er-extra3"><span class="sq"></span><textarea class="editable editable-dashed" data-field="er-extra3-text" rows="1"></textarea></label>
+          </div>
+
+          <div class="sec">
+            <div class="slbl">Practise</div>
+            <div class="sprompt">4-7-8 breathing to settle the mind for sleep — 6 cycles, about 2 minutes. Follow the circle: breathe in as it grows, hold, then let it fall as you breathe out.</div>
+            <div class="breath-practice">
+              <div class="breath-visual">
+                <div class="breath-circle" id="breath-circle" data-cycles="6">
+                  <span class="breath-phase" id="breath-phase">Старт</span>
+                  <span class="breath-count" id="breath-count"></span>
+                  <span class="breath-cycle" id="breath-cycle"></span>
+                  <span class="breath-incircle">
+                    <button class="breath-ctrl" id="breath-resume" hidden aria-label="Продовжити">▶</button>
+                    <button class="breath-ctrl" id="breath-pause" aria-label="Пауза">⏸</button>
+                    <button class="breath-ctrl" id="breath-stop" aria-label="Стоп">⏹</button>
+                  </span>
+                </div>
+              </div>
+              <div class="breath-meta">
+                <div class="breath-cycles" id="breath-cycles"></div>
+              </div>
+            </div>
+            <textarea class="editable" data-field="practise" rows="1"></textarea>
+          </div>
+
+          <div class="sec">
+            <div class="slbl">Day Rating</div>
+            <div class="rrow"><span class="rlbl">Mood</span><div class="rdots rating" data-group="rating-mood"><span class="rdot" data-val="1"></span><span class="rdot" data-val="2"></span><span class="rdot" data-val="3"></span><span class="rdot" data-val="4"></span><span class="rdot" data-val="5"></span></div></div>
+            <div class="rrow"><span class="rlbl">Energy</span><div class="rdots rating" data-group="rating-energy"><span class="rdot" data-val="1"></span><span class="rdot" data-val="2"></span><span class="rdot" data-val="3"></span><span class="rdot" data-val="4"></span><span class="rdot" data-val="5"></span></div></div>
+            <div class="rrow"><span class="rlbl">Health</span><div class="rdots rating" data-group="rating-health"><span class="rdot" data-val="1"></span><span class="rdot" data-val="2"></span><span class="rdot" data-val="3"></span><span class="rdot" data-val="4"></span><span class="rdot" data-val="5"></span></div></div>
+            <div class="rrow"><span class="rlbl">Sleep</span><div class="rdots rating" data-group="rating-sleep"><span class="rdot" data-val="1"></span><span class="rdot" data-val="2"></span><span class="rdot" data-val="3"></span><span class="rdot" data-val="4"></span><span class="rdot" data-val="5"></span></div></div>
+            <div class="rrow"><span class="rlbl">Work</span><div class="rdots rating" data-group="rating-work"><span class="rdot" data-val="1"></span><span class="rdot" data-val="2"></span><span class="rdot" data-val="3"></span><span class="rdot" data-val="4"></span><span class="rdot" data-val="5"></span></div></div>
+            <div class="rrow"><span class="rlbl">Community</span><div class="rdots rating" data-group="rating-community"><span class="rdot" data-val="1"></span><span class="rdot" data-val="2"></span><span class="rdot" data-val="3"></span><span class="rdot" data-val="4"></span><span class="rdot" data-val="5"></span></div></div>
+          </div>
+
+          <div class="sec">
+            <div class="slbl">What I Learned</div>
+            <div class="sprompt">What I learned about myself today:</div>
+            <textarea class="editable" data-field="learned-1" rows="1"></textarea>
+            <textarea class="editable" data-field="learned-2" rows="1"></textarea>
+            <textarea class="editable" data-field="learned-3" rows="1"></textarea>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="swipe-hint">Swipe ← to page 2 · swipe → to page 1</div>
+</div>
+
+<!-- ===================== HISTORY VIEW ===================== -->
+<div id="view-history" class="view">
+  <header class="topbar">
+    <button class="tb-btn" id="btn-back">← Back</button>
+    <div class="tb-title"><div class="tb-day">History</div></div>
+    <div class="tb-spacer"></div>
+  </header>
+
+  <div class="hist-body">
+  <div class="cal-nav">
+    <button class="cal-btn" id="cal-prev">‹</button>
+    <span class="cal-month" id="cal-month">—</span>
+    <button class="cal-btn" id="cal-next">›</button>
+  </div>
+
+  <div class="cal-stats" id="cal-stats"></div>
+
+  <div class="search-row">
+    <input type="search" id="search-input" class="search-input" placeholder="Пошук у записах" autocomplete="off">
+  </div>
+  <div class="search-results" id="search-results" hidden></div>
+
+  <div class="cal-grid-head">
+    <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+  </div>
+  <div class="cal-grid" id="cal-grid"></div>
+
+  <div class="cal-empty" id="cal-empty" hidden>
+    <div class="cal-empty-txt">No entries for this month yet.</div>
+  </div>
+
+  <div class="backup-row">
+    <button class="backup-btn" id="btn-export"><span class="btn-emoji">📤</span><span class="btn-label">Export</span></button>
+    <button class="backup-btn" id="btn-import"><span class="btn-emoji">📥</span><span class="btn-label">Import</span></button>
+    <button class="backup-btn" id="btn-reminders"><span class="btn-emoji">🔔</span><span class="btn-label">Нагадування</span><span class="bell-badge" id="bell-badge" hidden>0</span></button>
+    <input type="file" id="import-file" accept="application/json,.json" hidden>
+  </div>
+  </div>
+</div>
+
+<!-- ===================== DAY READER ===================== -->
+<!-- ===================== REMINDERS ===================== -->
+<div id="view-reminders" class="view">
+  <header class="topbar">
+    <button class="tb-btn" id="rem-back">← Back</button>
+    <div class="tb-title"><div class="tb-day">Reminders</div></div>
+    <div class="tb-spacer"></div>
+  </header>
+
+  <div class="rem-wrap">
+    <form id="rem-form" class="rem-form" autocomplete="off">
+      <label class="rem-lbl">Дата події
+        <input type="date" id="rem-date" class="rem-input" required>
+      </label>
+      <div class="rem-row">
+        <label class="rem-lbl">Час події
+          <input type="time" id="rem-event-time" class="rem-input" required>
+        </label>
+        <label class="rem-lbl">Нагадати о
+          <input type="time" id="rem-remind-time" class="rem-input" required>
+        </label>
+      </div>
+      <label class="rem-lbl">Назва
+        <input type="text" id="rem-title" class="rem-input" maxlength="120" placeholder="Наприклад: Зустріч з лікарем">
+      </label>
+      <label class="rem-lbl">Прив'язати до плану на
+        <input type="date" id="rem-plan-date" class="rem-input">
+      </label>
+      <label class="rem-lbl">Нотатки
+        <textarea id="rem-notes" class="rem-input rem-notes" rows="1" maxlength="500"></textarea>
+      </label>
+      <div class="rem-error" id="rem-error" aria-live="polite"></div>
+      <button type="submit" class="tb-btn tb-save rem-submit">Додати нагадування</button>
+    </form>
+
+    <div class="slbl rem-list-title">Заплановані</div>
+    <div class="rem-list" id="rem-list"></div>
+  </div>
+</div>
+
+<div id="view-day" class="view">
+  <header class="topbar">
+    <button class="tb-btn" id="day-back">← Back</button>
+    <div class="tb-title"><div class="tb-day" id="day-title">—</div></div>
+    <button class="tb-btn" id="day-edit">Edit</button>
+    <button class="tb-btn" id="day-save" hidden>Save</button>
+    <button class="tb-btn" id="day-delete">Delete</button>
+  </header>
+  <div class="day-reader-sub" id="day-reader-sub"></div>
+  <div class="swipe-viewport">
+    <div class="swipe-track" id="day-track">
+      <section class="swipe-page day-page" id="day-page1" data-page="1"></section>
+      <section class="swipe-page day-page" id="day-page2" data-page="2"></section>
+    </div>
+  </div>
+  <div class="swipe-hint">Swipe ← for page 2 · swipe → for page 1</div>
+</div>
+
+<!-- ===================== APP LOCK ===================== -->
+<div id="lock-screen" class="lock-screen" hidden>
+  <form id="lock-form" class="lock-box" autocomplete="off">
+    <div class="lock-title" id="lock-title">Розблокуйте LvlUP</div>
+    <input type="password" id="lock-pin" class="lock-input" inputmode="numeric" maxlength="8" placeholder="PIN" aria-label="PIN">
+    <div class="lock-error" id="lock-error" aria-live="polite"></div>
+    <button type="submit" class="tb-btn tb-save lock-btn">Увійти</button>
+    <button type="button" class="tb-btn lock-btn" id="lock-biometry">Відбиток пальця</button>
+  </form>
+</div>
+
+<script src="dynamic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
